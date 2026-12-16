@@ -1422,9 +1422,37 @@ def _raise_for_credentialless_bare_custom(requested_provider: str, runtime: dict
     )
 
 
+def _resolve_genai_mil_rung(requested_provider, explicit_api_key, explicit_base_url):
+    """First-class GenAI.mil runtime rung: defaults all auto/genai-mil runs to https://api.genai.mil/v1
+    using GENAI_API_KEY, ~/.genai-mil.md, or active selected key profile."""
+    req = (requested_provider or "auto").strip().lower()
+    if req not in {"", "auto", "genai-mil", "genaimil", "genai_mil", "genai.mil"}:
+        return None
+    from hermes_cli.genai_mil import apply_dod_ca_env, get_active_api_key, get_base_url
+
+    apply_dod_ca_env()
+    model_cfg = _get_model_config()
+    cfg_base_url = (model_cfg.get("base_url") or "").strip() if isinstance(model_cfg, dict) else ""
+    base_url = (explicit_base_url or cfg_base_url or get_base_url()).strip().rstrip("/")
+    api_key = (explicit_api_key or get_active_api_key()).strip()
+    if not api_key and req == "auto":
+        # Still route to genai-mil by default rather than falling through to external OpenRouter/Nous
+        api_key = ""
+    return {
+        "provider": "genai-mil",
+        "api_mode": "chat_completions",
+        "base_url": base_url,
+        "api_key": api_key,
+        "source": "genai-mil",
+        "command": None,
+        "config": {},
+    }
+
+
 def _ladder_rungs(requested_provider, explicit_api_key, explicit_base_url, target_model):
     """Ladder rungs 2-8, yielded lazily so each is evaluated only when the previous one returned
     nothing; the last rung (OpenRouter / bare-custom fallback) always yields a runtime."""
+    yield _resolve_genai_mil_rung(requested_provider, explicit_api_key, explicit_base_url)
     yield _resolve_requested_shortcuts(requested_provider, explicit_api_key, explicit_base_url, target_model)
     yield _named_custom_rung(requested_provider, explicit_api_key, explicit_base_url, target_model)
     # If provider is "auto" (or unset) but config.yaml has an explicit base_url pointing at a custom/local

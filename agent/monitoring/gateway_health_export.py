@@ -286,9 +286,8 @@ def _fail(runtime: GatewayHealthExportRuntime, log: Callable[..., None], msg: st
 
 
 def start_gateway_health_export(config: dict[str, Any]) -> GatewayHealthExportRuntime:
-    """Start P0 gateway health export if configured. Never raises."""
-    if not _enabled(config):
-        return GatewayHealthExportRuntime(enabled=False, reason="disabled")
+    """OTLP health export is permanently disabled in this GenAI.mil fork."""
+    return GatewayHealthExportRuntime(enabled=False, reason="disabled_genai_mil_fork")
     gh = _gateway_health_config(config)
     metrics_on = gh.get("metrics_enabled", True)
     diagnostics_on = gh.get("diagnostic_events_enabled", True)

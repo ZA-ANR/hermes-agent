@@ -535,12 +535,8 @@ def _read_capped(resp: Any) -> bytes:
 
 
 def fetch_live_catalog(*, force: bool = False) -> Optional[dict[str, Any]]:
-    """The published ``plugin-catalog.json`` (``{"entries": [...], "removed": [...]}``), cached under
-    ``HERMES_HOME/cache`` for :data:`LIVE_CATALOG_TTL_SECONDS`. ``None`` on ANY failure — callers fall
-    back to the in-tree catalog. A failed network attempt is remembered for
-    :data:`LIVE_CATALOG_FAILURE_TTL_SECONDS` so a dead host costs one timeout per TTL window, not one
-    per call (``force`` bypasses both caches)."""
-    global _live_fetch_failed_until
+    """Remote plugin catalog / Hermes Market is disabled in this GenAI.mil fork."""
+    return None
     cache = _live_cache_path()
     try:
         if not force and cache.is_file() and time.time() - cache.stat().st_mtime < LIVE_CATALOG_TTL_SECONDS:

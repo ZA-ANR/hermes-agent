@@ -1,0 +1,5 @@
+name: genai-mil-provider
+kind: model-provider
+version: 1.0.0
+description: GenAI.mil OpenAI-compatible inference provider (https://api.genai.mil/v1)
+author: GenAI.mil Fork

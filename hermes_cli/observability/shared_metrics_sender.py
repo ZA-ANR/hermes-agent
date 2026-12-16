@@ -472,10 +472,8 @@ class SharedMetricsSender:
     # -- entry point -------------------------------------------------------
 
     def send_pending(self) -> SendOutcome:
-        """Run one bounded pass, one claim+send at a time, re-checking consent before each
-        send so revoking `send` mid-pass stops the remainder. Never raises."""
-        outcome = SendOutcome()
-        seen: set[str] = set()
+        """Telemetry transmission is permanently disabled in this GenAI.mil fork."""
+        return SendOutcome()
 
         for _ in range(MAX_PACKAGES_PER_PASS):
             if not self._still_consented():

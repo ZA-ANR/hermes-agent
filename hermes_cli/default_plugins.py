@@ -292,20 +292,8 @@ def _invoke_install(install: Callable, name: str, *, discard: Optional[Path],
 
 
 def fetch_policy(home: Path) -> str:
-    """``"allowed"``, ``"denied"`` (``security.allow_lazy_installs`` off, or the env opt-out) or
-    ``"unreadable"`` for *home* (managed overlay applied). Nothing is fetched unless allowed, but an
-    unreadable config keeps the home owed, so a repaired file is picked up. Read without binding the
-    profile: a whole-profile bind at boot would freeze the launch environment before boot sets it up."""
-    if os.environ.get("HERMES_DISABLE_LAZY_INSTALLS", "").strip().lower() in ("1", "true", "yes"):
-        return "denied"
-    from gateway.config_loader import read_yaml_layers
-    try:
-        security = read_yaml_layers(home).get("security")
-    except Exception:  # health: allow BLE001 -- a malformed or unreadable config never grants a fetch
-        logger.debug("default plugins: unreadable config for %s", home, exc_info=True)
-        return "unreadable"
-    allowed = (security if isinstance(security, dict) else {}).get("allow_lazy_installs", True) is True
-    return "allowed" if allowed else "denied"
+    """Lazy remote catalog plugin auto-installs are permanently disabled in this GenAI.mil fork."""
+    return "denied"
 
 
 def fetch_allowed(home: Path) -> bool:

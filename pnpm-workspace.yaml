@@ -4,7 +4,6 @@ packages:
   - '!apps/docs'
   - ui-tui
   - ui-tui/packages/*
-  - web
   - tests-js
 
 engineStrict: true

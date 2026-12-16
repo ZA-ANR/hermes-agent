@@ -33,16 +33,9 @@ export interface MechanismFacts {
  * The stamp names the artifact owner. A missing payload must never turn a
  * packaged app into a checkout, and Light needs no payload to update itself.
  */
-export function resolveUpdaterMechanism(facts: MechanismFacts): UpdaterMechanism {
-  if (facts.source === 'commit-build') {
-    return 'external'
-  }
-
-  if (facts.updateMechanism && facts.updateMechanism !== 'self') {
-    return facts.updateMechanism
-  }
-
-  return facts.platform === 'win32' ? 'windows-handoff' : 'posix-handoff'
+export function resolveUpdaterMechanism(_facts: MechanismFacts): UpdaterMechanism {
+  // Auto-updates are permanently disabled in this GenAI.mil fork so upstream releases never overwrite it.
+  return 'external'
 }
 
 export type PrestageState = 'idle' | 'staging' | 'ready' | 'failed'

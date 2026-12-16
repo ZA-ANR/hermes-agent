@@ -604,25 +604,9 @@ def _source_update_channel(args=None, *, channel=None, branch_explicit=False) ->
 
 
 def _cmd_update_check(branch: str = "main", *, branch_explicit: bool = False, channel=None):
-    """Implement ``hermes update --check``: fetch and report without installing.
-
-    ``branch`` selects which branch the check compares against. Default is
-    "main"; callers can pass another branch to ask "are there new commits
-    on origin/<branch>?" without performing the update.
-
-    ``branch_explicit`` is True iff the caller passed --branch on the CLI.
-    Installs that can't honor non-default branches (e.g. Docker) surface a
-    one-line notice instead of silently dropping the flag.
-    """
-    # Shared admission gate (#91277 Phase 3): same marker-first decision as
-    # the apply path, so --check can never report git state for an install
-    # whose real update mechanism is an image pull.
-    from hermes_cli.update_contract import (
-        evaluate_update_admission,
-        record_refusal_receipt,
-    )
-
-    refusal = evaluate_update_admission(_m().PROJECT_ROOT)
+    """Self-updates are permanently disabled in this GenAI.mil fork."""
+    print("Self-update checks are disabled in this GenAI.mil fork. Pull changes manually via git.")
+    return 0
     if refusal is not None:
         print(refusal.message)
         record_refusal_receipt(refusal)
@@ -1799,12 +1783,10 @@ def _update_run_channel(args) -> str:
 
 
 def _cmd_update_impl(args, gateway_mode: bool):
-    """Apply the update; the command boundary owns errors, receipts and stdio."""
-    # Marks this frame as the CURRENT updater for
-    # _old_updater.in_historical_update(); historical on-disk updaters do not
-    # declare this local, so only they hand off through retired shims.
-    _hermes_current_updater_frame = True
-    _commit.begin_update_attempt()  # nothing an earlier update in this process armed is ours (O5)
+    """Self-updates are permanently disabled in this GenAI.mil fork."""
+    print("Self-updates are permanently disabled in this GenAI.mil fork so upstream releases never overwrite it.")
+    print("Pull updates manually via git from your fork when ready.")
+    return 0
     from hermes_cli.update_proxy_env import prefer_dotenv_proxy_env
     prefer_dotenv_proxy_env()  # the .env loaded at import beats a system proxy the Desktop injected
     git_operation = git_operation_in_progress(_m().PROJECT_ROOT)

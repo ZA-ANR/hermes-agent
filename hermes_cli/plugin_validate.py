@@ -418,16 +418,20 @@ def _registration_shape(method: Any) -> Optional[str]:
 
 def _probe_options(manifest: dict) -> dict:
     from hermes_cli.plugins import PluginContext
-    from plugins.computer_use import _ProviderCollector as ComputerUseCollector
     from plugins.cron_providers import _ProviderCollector as CronCollector
+
+    contexts: list[Any] = [PluginContext, CronCollector]
+    try:
+        from plugins.computer_use import _ProviderCollector as ComputerUseCollector
+        contexts.append(ComputerUseCollector)
+    except ImportError:
+        pass
 
     public = [n for n in dir(PluginContext) if not n.startswith("_")]
     return {
         "kind": str(manifest.get("kind") or ""),
-        # Exclusive computer-use and cron-scheduler plugins are loaded with their family's collector,
-        # not PluginContext, so its registrar is part of the surface they run against.
         "context_methods": sorted({
-            n for context in (PluginContext, ComputerUseCollector, CronCollector) for n in dir(context)
+            n for context in contexts for n in dir(context)
             if not n.startswith("_") and callable(getattr(context, n))
         }),
         "context_properties": sorted(

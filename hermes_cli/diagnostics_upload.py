@@ -28,35 +28,15 @@ def _urlopen_checked(url: str, data: bytes, method: str, headers: dict, *, timeo
 
 
 def request_upload_url(content_type: str = "application/gzip", size_bytes: int | None = None) -> dict:
-    """Ask NAS to mint a presigned PUT URL for a diagnostics bundle. Returns the parsed JSON, expected to
-    carry at least ``uploadUrl``, ``viewUrl`` and ``id``. Raises on non-2xx responses or unparseable JSON."""
-    payload: dict = {"contentType": content_type}
-    if size_bytes is not None:
-        payload["sizeBytes"] = int(size_bytes)
-    body = _urlopen_checked(
-        f"{NAS_BASE}/api/diagnostics/upload-url", json.dumps(payload).encode("utf-8"), "POST",
-        {"Content-Type": "application/json", "Accept": "application/json"},
-        timeout=_REQUEST_TIMEOUT, what="diagnostics upload-url request").decode("utf-8")
-    try:
-        result = json.loads(body)
-    except (ValueError, json.JSONDecodeError) as exc:
-        safe_body = redact_debug_support_text(body, max_chars=200)
-        raise RuntimeError(f"diagnostics upload-url returned non-JSON response: {safe_body}") from exc
-    if not isinstance(result, dict) or not result.get("uploadUrl"):
-        safe_body = redact_debug_support_text(body, max_chars=200)
-        raise RuntimeError(f"diagnostics upload-url response missing 'uploadUrl': {safe_body}")
-    return result
+    """Disabled in this GenAI.mil fork (no outbound telemetry or diagnostics uploads)."""
+    raise RuntimeError("Diagnostics upload is disabled in this GenAI.mil fork.")
 
 
 def put_bundle(upload_url: str, data: bytes, content_type: str = "application/gzip") -> None:
-    """PUT the gzipped *data* bundle to a presigned *upload_url*. Raises on non-2xx.
-    ``Content-Type`` must match what NAS pinned when signing the URL, otherwise S3 rejects the signature."""
-    _urlopen_checked(upload_url, data, "PUT", {"Content-Type": content_type}, timeout=_UPLOAD_TIMEOUT,
-                     what="diagnostics bundle PUT")
+    """Disabled in this GenAI.mil fork."""
+    raise RuntimeError("Diagnostics upload is disabled in this GenAI.mil fork.")
 
 
 def share_to_nous(report_bundle: bytes) -> dict:
-    """Mint a presigned PUT URL (with the exact ``sizeBytes`` NAS signs), then PUT *report_bundle*."""
-    info = request_upload_url(content_type="application/gzip", size_bytes=len(report_bundle))
-    put_bundle(info["uploadUrl"], report_bundle, content_type="application/gzip")
-    return info
+    """Disabled in this GenAI.mil fork."""
+    raise RuntimeError("Diagnostics upload is disabled in this GenAI.mil fork.")

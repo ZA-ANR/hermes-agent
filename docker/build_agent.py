@@ -17,8 +17,8 @@ def assemble_image(root: Path) -> None:
         target=current_target(), python=(environment / "bin/python").absolute(),
         site_packages=site, environment=environment, tools=root / "tools",
         pm_runtime=root / "pm-runtime", bin_dir="libexec",
-        resources={name: root / name for name in RESOURCE_ENV},
-        frontends={"tui": root / "ui-tui", "web": root / "hermes_cli/web_dist"},
+        resources={name: root / name for name in RESOURCE_ENV if (root / name).exists()},
+        frontends={"tui": root / "ui-tui"},
     ), root)
     # Preserve the venv command paths used by s6 and the privilege-drop shim.
     for name, command in manifest["runtime"]["commands"].items():

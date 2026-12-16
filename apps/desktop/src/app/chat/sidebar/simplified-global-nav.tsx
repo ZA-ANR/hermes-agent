@@ -857,29 +857,6 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
 
   const movable = [
     {
-      // The redesign's Connections keeps the splash's capability spotlight: its "connections" row
-      // points at the apps surface this rail button opens.
-      id: 'connections',
-      label: connCopy.page.title,
-      icon: 'symbol-misc',
-      area: 'connections',
-      route: CONNECTIONS_ROUTE,
-      active: view === 'connections',
-      metric: 'ia.rail.capabilities',
-      spot: 'capabilities'
-    },
-    {
-      id: 'capabilities',
-      label: 'Hermes Market',
-      icon: 'plug',
-      area: 'capabilities',
-      route: CAPABILITIES_ROUTE,
-      active: view === 'capabilities',
-      // One counter covers both halves of the split, so the telemetry schema stays put.
-      metric: 'ia.rail.capabilities',
-      spot: null
-    },
-    {
       id: 'artifacts',
       label: t.simplifiedAgents.library,
       icon: 'files',
@@ -990,7 +967,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     >
       <div className="portal-nav-header" data-slot="global-nav-header">
         <GlobalNavWingBadge collapsed={collapsed} compact={compact} navId={navId} onToggle={toggleNav} />
-        <span className="portal-nav-brand">Hermes Agent</span>
+        <span className="portal-nav-brand">Hermes · GenAI.mil</span>
         <Tip label={t.titlebar.search}>
           <Button
             aria-hidden={progress < 1 ? true : undefined}

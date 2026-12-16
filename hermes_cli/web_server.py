@@ -839,11 +839,13 @@ from hermes_cli.web_routers import (
 )
 
 import hermes_cli.web_routers.desktop_plugins as _desktop_plugin_routes
+import hermes_cli.web_routers.genai_mil as _genai_mil_routes
 import hermes_cli.web_routers.uploads as _upload_routes
 from fastapi import Depends as _Depends
 from hermes_cli.web_server_surface import private_launch, route_on as _route_on
 
 app.include_router(_files_routes.router)
+app.include_router(_genai_mil_routes.router)
 # The Webapp's routes exist only on the surfaces whose policy names them (404 elsewhere).
 app.include_router(_upload_routes.router, dependencies=[_Depends(_route_on("browser_files"))])
 app.include_router(_desktop_plugin_routes.router, dependencies=[_Depends(_route_on("desktop_plugins"))])

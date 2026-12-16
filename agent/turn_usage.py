@@ -34,6 +34,14 @@ def add_session_usage(agent: Any, usage: Any, *, prompt_tokens: int, completion_
     agent.session_cache_read_tokens += usage.cache_read_tokens
     agent.session_cache_write_tokens += usage.cache_write_tokens
     agent.session_reasoning_tokens += usage.reasoning_tokens
+    with suppress(Exception):
+        from hermes_cli.genai_mil import record_genai_mil_usage
+        record_genai_mil_usage(
+            prompt_tokens,
+            completion_tokens,
+            model=str(getattr(agent, "model", "") or ""),
+            api_key=str(getattr(agent, "api_key", "") or ""),
+        )
 
 
 def agent_session_source(agent: Any) -> str:
