@@ -115,7 +115,7 @@ export function readPackagingInputs(manifest, source, target = `${process.platfo
       throw preparationRequired('Missing archive or icon tool selection')
     }
     const required = [result.electron, ...Object.values(result.toolsets)]
-    if (target.startsWith('win32-')) {
+    if (target.startsWith('win32-') && (result.formats.some(format => format !== 'dir') || result.windows)) {
       if (!result.windows || !result.toolsets.winCodeSign || !result.windows.dotnetRoot) throw preparationRequired('Missing Windows tool selection')
       required.push(result.windows.dotnetRoot)
     }

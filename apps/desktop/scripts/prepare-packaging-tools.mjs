@@ -137,7 +137,8 @@ async function acquirePackagingTools({ source, out, cache, target, formats, buil
     markIconsToolsetCommonJS(out)
   }
   let windows = null
-  if (process.platform === 'win32') {
+  const needWindowsSigningTools = !unpackedOnly || Boolean(process.env.AZURE_SIGN_ENDPOINT)
+  if (process.platform === 'win32' && needWindowsSigningTools) {
     const builder = await load('toolsets/winCodeSign.js')
     const tools = await ensureWindowsBundleTools({ config, resourcesDir, signing: true, load: async () => builder, prepared: null })
     const kitRoot = copyTool(path.dirname(path.dirname(tools.makeappx)), path.join(out, 'winCodeSign'))
