@@ -123,7 +123,6 @@ dependencies = [
   # uv workspace and rebuilds no venv. The extras below still list them for
   # installs older than 3.14.
   "aiohttp==3.14.5; python_version >= '3.14'",  # prior CVEs + GHSA-9xw5-w5jj-pvcg/GHSA-2g87-pp6c-29x5/GHSA-5wr8-gcqf-gqf3 family
-  "qrcode==7.4.2; python_version >= '3.14'",
   # Windows has no IANA tzdata shipped with the OS, so Python's ``zoneinfo``
   # (PEP 615) raises ``ZoneInfoNotFoundError`` for every non-UTC timezone
   # out of the box.  ``tzdata`` ships the Olson database as a data package
@@ -143,11 +142,6 @@ dependencies = [
   # Browser CDP supervisor + browser_dialog import this directly. Keep core
   # so browser tool discovery doesn't fail on lean installs.
   "websockets==15.0.1; python_version >= '3.14'",
-  # Engine of the default browser_exec tool (the `browser-use` CLI is a thin
-  # wrapper over it). Pure Python, and its pins match Pillow/websockets above,
-  # so it rides in the main venv and every install, Desktop bundle included,
-  # ships it without a separate tool environment.
-  "browser-harness==0.1.13; python_version >= '3.14'",
   # .gitignore-aware file matching for desktop build stamp.
   "pathspec==1.1.1; python_version >= '3.14'",
   "fastapi>=0.104.0,<1; python_version >= '3.14'",
@@ -173,21 +167,8 @@ dependencies = [
   # imports win32security/win32file/etc. directly — declare pywin32 rather than
   # relying on the concurrent-log-handler → portalocker transitive chain.
   "pywin32>=306,<312; sys_platform == 'win32' and python_version >= '3.14'",
-  # App Installer checks use Package from ApplicationModel. Foundation
-  # supplies the URI and async result types projected when the checker runs.
-  "winrt-windows-applicationmodel>=3.2.1,<4; sys_platform == 'win32' and python_version >= '3.14'",
-  "winrt-windows-foundation>=3.2.1,<4; sys_platform == 'win32' and python_version >= '3.14'",
-  # Store update queries and request results project collection interfaces.
-  "winrt-windows-foundation-collections>=3.2.1,<4; sys_platform == 'win32' and python_version >= '3.14'",
-  "winrt-windows-services-store>=3.2.1,<4; sys_platform == 'win32' and python_version >= '3.14'",
-  # Image resize recovery for the vision tools. Pillow shrinks oversized images
-  # (>5 MB or >8000px) at embed time; without it the byte AND pixel-dimension
-  # shrink paths no-op, so an oversized image bakes into immutable history and
-  # bricks the session on Anthropic's non-retryable 400. Pure-wheel, no system
-  # libs required for the codecs we use, so it's safe to ship in the base
-  # install rather than gating it behind an extra + a mid-session lazy install
-  # (which deadlocked the CLI under prompt_toolkit — see #40490).
-  "Pillow==13.0.0; python_version >= '3.14'",
+  # Image resize recovery for the vision tools.
+  "Pillow>=11.0.0,<14; python_version >= '3.14'",
   # HEIF/HEIC/AVIF decode for the vision tools. iPhone photos and screenshots
   # are HEIC (frequently mislabeled .jpg by upload pipelines); Pillow has no
   # built-in HEIF codec, so without this the vision resolver rejects them as
